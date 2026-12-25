@@ -1,1780 +1,720 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>بطل الأخلاق — لعبة تعليمية للأطفال</title>
-
-    <!-- وسوم SEO و Open Graph للمشاركة على واتساب وتيليجرام والشبكات -->
-    <meta name="description" content="لعبة تعليمية تفاعلية للأطفال باللغة العربية لتعليم الصدق، التعاون، الأمانة، والاحترام عبر 3 ألعاب ممتعة وموسيقى هادية.">
-    <meta property="og:title" content="بطل الأخلاق — لعبة تعليمية للأطفال">
-    <meta property="og:description" content="تعلّم الصفات الحميدة في عالم مليء بالألوان والمرح: مواقف يومية، افرز السلوك، ولعبة الذاكرة.">
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="ar_AR">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="بطل الأخلاق — لعبة تعليمية للأطفال">
-    <meta name="twitter:description" content="لعبة تعليمية تفاعلية للأطفال لتعزيز الأخلاق والسلوك الإيجابي.">
-
-    <!-- خط عربي واضح ومرح مناسب للأطفال -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&display=swap" rel="stylesheet">
-    <style>
-        /* لوحة ألوان طفولية زاهية ومريحة للعين */
-        :root {
-            --sky-top: #7AD1FF;
-            --sky-mid: #CBEFFF;
-            --meadow: #B8F29A;
-            --card-bg: #FFFFFF;
-            --ink: #243046;
-            --ink-soft: #5A6B85;
-
-            --blue: #38A3F1;
-            --blue-dark: #1E76BD;
-            --blue-soft: #E8F6FF;
-
-            --yellow: #FFD13B;
-            --yellow-dark: #D69B00;
-            --yellow-soft: #FFF8D6;
-
-            --green: #4CD17D;
-            --green-dark: #259A51;
-            --green-soft: #E7FBEF;
-
-            --orange: #FF8C42;
-            --orange-dark: #CC5C14;
-            --orange-soft: #FFF0E5;
-
-            --purple: #9B7BFF;
-            --purple-dark: #6846D6;
-            --purple-soft: #F2EEFF;
-
-            --coral: #FF6B6B;
-            --coral-dark: #CC3B3B;
-            --coral-soft: #FFECEC;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            -webkit-tap-highlight-color: transparent;
-        }
-
-        body {
-            font-family: 'Cairo', Tahoma, Arial, sans-serif;
-            color: var(--ink);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            overflow-x: hidden;
-            user-select: none;
-            background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 68%, var(--meadow) 68%, #8CE06B 100%);
-            background-attachment: fixed;
-            position: relative;
-        }
-
-        /* رسومات الخلفية الطفولية الثابتة */
-        .bg-scene {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 0;
-            overflow: hidden;
-        }
-
-        .cloud-left {
-            position: absolute;
-            top: 76px;
-            right: -10px;
-            width: 170px;
-            opacity: 0.92;
-            animation: driftCloud 14s ease-in-out infinite alternate;
-        }
-
-        .cloud-right {
-            position: absolute;
-            top: 130px;
-            left: -10px;
-            width: 150px;
-            opacity: 0.88;
-            animation: driftCloud 18s ease-in-out infinite alternate-reverse;
-        }
-
-        .rainbow-bg {
-            position: absolute;
-            bottom: 24%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(680px, 96vw);
-            opacity: 0.42;
-        }
-
-        @keyframes driftCloud {
-            from { transform: translateX(0px); }
-            to { transform: translateX(18px); }
-        }
-
-        /* ================= الشريط العلوي الثابت ================= */
-        .top-header {
-            position: sticky;
-            top: 0;
-            z-index: 50;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.94);
-            border-bottom: 4px solid #BCE5FF;
-            padding: 10px 16px;
-        }
-
-        .header-inner {
-            max-width: 840px;
-            margin: 0 auto;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .header-controls {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .pill-btn {
-            font-family: inherit;
-            font-weight: 800;
-            font-size: 0.98rem;
-            border-radius: 18px;
-            padding: 8px 14px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: #FFFFFF;
-            color: var(--ink);
-            border: 3px solid #D3E8F7;
-            border-bottom: 5px solid #9FC4E0;
-            transition: transform 0.1s ease, border-bottom-width 0.1s ease;
-        }
-
-        .pill-btn:active {
-            transform: translateY(2px);
-            border-bottom-width: 3px;
-        }
-
-        .pill-btn.home-btn {
-            background: var(--blue-soft);
-            border-color: #9ED4FA;
-            border-bottom-color: var(--blue-dark);
-            color: #145387;
-        }
-
-        .pill-btn.music-on {
-            background: var(--purple-soft);
-            border-color: #C7B6FF;
-            border-bottom-color: var(--purple-dark);
-            color: #4628A8;
-        }
-
-        .pill-btn.music-off {
-            background: #F3F5F8;
-            border-color: #CFD7E2;
-            border-bottom-color: #9AA7B8;
-            color: #5D6B7E;
-        }
-
-        .stars-badge {
-            background: var(--yellow-soft);
-            border: 3px solid var(--yellow);
-            border-bottom: 5px solid var(--yellow-dark);
-            color: #8A5D00;
-            border-radius: 999px;
-            padding: 6px 18px;
-            font-weight: 900;
-            font-size: 1.15rem;
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        /* ================= الحاوية الرئيسية ================= */
-        .app-wrap {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 840px;
-            padding: 20px 16px 24px;
-            margin: 0 auto;
-            flex: 1;
-        }
-
-        .screen {
-            display: none;
-        }
-
-        .toy-card {
-            background: var(--card-bg);
-            border: 4px solid #FFFFFF;
-            outline: 4px solid #A8DCFF;
-            border-radius: 32px;
-            padding: 26px 20px;
-            text-align: center;
-            box-shadow: 0 12px 0 rgba(30, 118, 189, 0.16);
-        }
-
-        /* ================= القائمة الرئيسية الخارجية ================= */
-        .main-menu-banner {
-            position: relative;
-            background: linear-gradient(180deg, #FFFDF2 0%, #FFF3C4 100%);
-            border: 4px solid var(--yellow);
-            border-bottom: 8px solid var(--yellow-dark);
-            border-radius: 30px;
-            padding: 22px 18px 24px;
-            margin-bottom: 22px;
-            overflow: hidden;
-        }
-
-        .sun-sticker {
-            position: absolute;
-            top: -8px;
-            left: 12px;
-            width: 92px;
-            animation: spinSlow 24s linear infinite;
-        }
-
-        @keyframes spinSlow {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-
-        .hero-mascot {
-            width: 124px;
-            height: 124px;
-            margin: 0 auto 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            animation: hopHero 2.6s ease-in-out infinite;
-        }
-
-        @keyframes hopHero {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
-        }
-
-        .brand-title {
-            font-size: 2.55rem;
-            font-weight: 900;
-            color: var(--blue-dark);
-            text-shadow: 0 3px 0 #FFFFFF;
-            line-height: 1.2;
-        }
-
-        .brand-tagline {
-            font-size: 1.15rem;
-            font-weight: 800;
-            color: #4D5E78;
-            margin-top: 6px;
-        }
-
-        .menu-stats-strip {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 10px;
-            margin-top: 14px;
-        }
-
-        .menu-chip {
-            background: #FFFFFF;
-            border: 3px solid #D9ECFA;
-            border-radius: 999px;
-            padding: 6px 16px;
-            font-weight: 800;
-            font-size: 1rem;
-            color: var(--ink);
-        }
-
-        .menu-cards {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-        }
-
-        .mode-card {
-            font-family: inherit;
-            border-radius: 26px;
-            padding: 22px 14px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 10px;
-            text-align: center;
-            transition: transform 0.12s ease, border-bottom-width 0.12s ease;
-        }
-
-        .mode-card:active {
-            transform: translateY(4px);
-            border-bottom-width: 4px;
-        }
-
-        .mode-card.card-quiz {
-            background: var(--blue-soft);
-            border: 3px solid var(--blue);
-            border-bottom: 8px solid var(--blue-dark);
-            color: #134B7A;
-        }
-
-        .mode-card.card-sort {
-            background: var(--green-soft);
-            border: 3px solid var(--green);
-            border-bottom: 8px solid var(--green-dark);
-            color: #165B31;
-        }
-
-        .mode-card.card-memory {
-            background: var(--orange-soft);
-            border: 3px solid var(--orange);
-            border-bottom: 8px solid var(--orange-dark);
-            color: #7D3408;
-        }
-
-        .mode-badge-icon {
-            width: 74px;
-            height: 74px;
-            border-radius: 22px;
-            background: #FFFFFF;
-            border: 3px solid currentColor;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 2.5rem;
-        }
-
-        .mode-card h2 {
-            font-size: 1.35rem;
-            font-weight: 900;
-        }
-
-        .mode-card p {
-            font-size: 0.98rem;
-            font-weight: 700;
-            line-height: 1.45;
-        }
-
-        .mode-play-tag {
-            margin-top: 4px;
-            background: #FFFFFF;
-            border-radius: 999px;
-            padding: 5px 16px;
-            font-size: 0.95rem;
-            font-weight: 900;
-            border: 2px solid currentColor;
-        }
-
-        /* ================= أزرار بارزة للألعاب ================= */
-        .toy-btn {
-            font-family: inherit;
-            font-weight: 900;
-            font-size: 1.12rem;
-            border-radius: 20px;
-            padding: 13px 22px;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            color: #FFFFFF;
-            border: 3px solid transparent;
-            transition: transform 0.1s ease, border-bottom-width 0.1s ease;
-        }
-
-        .toy-btn:active {
-            transform: translateY(3px);
-            border-bottom-width: 3px;
-        }
-
-        .toy-btn:disabled {
-            opacity: 0.65;
-            cursor: default;
-            transform: none;
-        }
-
-        .btn-blue {
-            background: var(--blue);
-            border-color: #82C9FA;
-            border-bottom: 6px solid var(--blue-dark);
-        }
-
-        .btn-green {
-            background: var(--green);
-            border-color: #96EBB5;
-            border-bottom: 6px solid var(--green-dark);
-        }
-
-        .btn-coral {
-            background: var(--coral);
-            border-color: #FFA8A8;
-            border-bottom: 6px solid var(--coral-dark);
-        }
-
-        .btn-yellow {
-            background: var(--yellow);
-            border-color: #FFE88E;
-            border-bottom: 6px solid var(--yellow-dark);
-            color: #4D3500;
-        }
-
-        /* ================= شريط معلومات الجولة ================= */
-        .hud-bar {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 14px;
-            padding: 10px 16px;
-            background: #FFFFFF;
-            border: 3px solid #BCE5FF;
-            border-radius: 22px;
-        }
-
-        .hud-pill {
-            font-weight: 800;
-            font-size: 0.98rem;
-            padding: 4px 14px;
-            border-radius: 999px;
-            background: var(--blue-soft);
-            color: #165182;
-            border: 2px solid #B5DDFB;
-        }
-
-        .hud-pill.streak {
-            background: var(--yellow-soft);
-            color: #8A5D00;
-            border-color: var(--yellow);
-        }
-
-        /* ================= اللعبة 1: مواقف يومية ================= */
-        .scene-bubble {
-            width: 102px;
-            height: 102px;
-            margin: 0 auto 14px;
-            border-radius: 28px;
-            background: var(--yellow-soft);
-            border: 4px solid var(--yellow);
-            border-bottom: 7px solid var(--yellow-dark);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 3.5rem;
-        }
-
-        .question-text {
-            font-size: 1.52rem;
-            font-weight: 900;
-            color: var(--ink);
-            line-height: 1.55;
-            margin-bottom: 20px;
-        }
-
-        .choices-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .choice-btn {
-            font-family: inherit;
-            font-size: 1.12rem;
-            font-weight: 800;
-            line-height: 1.45;
-            padding: 18px 14px;
-            border-radius: 22px;
-            background: #F7FBFF;
-            color: var(--ink);
-            border: 3px solid #B9E0FC;
-            border-bottom: 6px solid #76B8EC;
-            cursor: pointer;
-            transition: transform 0.1s ease, background-color 0.15s ease;
-        }
-
-        .choice-btn:active {
-            transform: translateY(3px);
-            border-bottom-width: 3px;
-        }
-
-        .choice-btn.correct {
-            background: var(--green-soft);
-            border-color: var(--green);
-            border-bottom-color: var(--green-dark);
-            color: #145A30;
-        }
-
-        .choice-btn.wrong {
-            background: var(--coral-soft);
-            border-color: var(--coral);
-            border-bottom-color: var(--coral-dark);
-            color: #822222;
-        }
-
-        .feedback-box {
-            display: none;
-            margin-top: 18px;
-            padding: 18px 16px;
-            border-radius: 22px;
-            text-align: center;
-            border: 3px solid transparent;
-        }
-
-        .feedback-box.good {
-            background: var(--green-soft);
-            border-color: var(--green);
-            color: #145A30;
-        }
-
-        .feedback-box.wrong {
-            background: var(--coral-soft);
-            border-color: var(--coral);
-            color: #7D2222;
-        }
-
-        .feedback-box h3 {
-            font-size: 1.24rem;
-            font-weight: 900;
-            margin-bottom: 6px;
-        }
-
-        .feedback-box p {
-            font-size: 1.08rem;
-            font-weight: 700;
-            line-height: 1.6;
-        }
-
-        .feedback-actions {
-            margin-top: 14px;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 10px;
-        }
-
-        /* ================= اللعبة 2: افرز السلوك ================= */
-        .sort-card {
-            background: linear-gradient(180deg, #FFFFFF 0%, #F4FAFF 100%);
-            border: 4px solid var(--blue);
-            border-bottom: 8px solid var(--blue-dark);
-            border-radius: 30px;
-            padding: 26px 18px;
-            margin-bottom: 16px;
-            text-align: center;
-            min-height: 225px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .sort-card.good {
-            background: var(--green-soft);
-            border-color: var(--green);
-            border-bottom-color: var(--green-dark);
-        }
-
-        .sort-card.wrong {
-            background: var(--coral-soft);
-            border-color: var(--coral);
-            border-bottom-color: var(--coral-dark);
-        }
-
-        .sort-title {
-            font-size: 1.95rem;
-            font-weight: 900;
-            color: var(--ink);
-            margin-top: 6px;
-        }
-
-        .sort-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 14px;
-        }
-
-        .sort-actions .toy-btn {
-            padding: 18px 12px;
-            font-size: 1.25rem;
-            flex-direction: column;
-            gap: 4px;
-        }
-
-        /* ================= اللعبة 3: لعبة الذاكرة ================= */
-        .memory-board {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 11px;
-            max-width: 620px;
-            margin: 16px auto 0;
-        }
-
-        .flip-card {
-            aspect-ratio: 1 / 1.06;
-            perspective: 800px;
-            cursor: pointer;
-        }
-
-        .flip-inner {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            transform-style: preserve-3d;
-            transition: transform 0.35s ease;
-        }
-
-        .flip-card.flipped .flip-inner,
-        .flip-card.matched .flip-inner {
-            transform: rotateY(180deg);
-        }
-
-        .flip-face {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-            border-radius: 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 6px;
-        }
-
-        .flip-front {
-            background: var(--purple-soft);
-            border: 3px solid var(--purple);
-            border-bottom: 6px solid var(--purple-dark);
-            color: var(--purple-dark);
-            font-size: 2.1rem;
-            font-weight: 900;
-        }
-
-        .flip-back {
-            transform: rotateY(180deg);
-            background: #FFFFFF;
-            border: 3px solid var(--blue);
-            border-bottom: 6px solid var(--blue-dark);
-        }
-
-        .flip-card.matched .flip-back {
-            background: var(--green-soft);
-            border-color: var(--green);
-            border-bottom-color: var(--green-dark);
-        }
-
-        .flip-emoji {
-            font-size: 2.1rem;
-            line-height: 1.1;
-        }
-
-        .flip-label {
-            font-size: 1rem;
-            font-weight: 900;
-            color: var(--ink);
-            margin-top: 4px;
-        }
-
-        /* ================= شاشة النهاية ================= */
-        .trophy-box {
-            display: inline-block;
-            background: var(--yellow-soft);
-            border: 4px solid var(--yellow);
-            border-bottom: 7px solid var(--yellow-dark);
-            border-radius: 24px;
-            padding: 16px 34px;
-            margin: 16px 0 22px;
-        }
-
-        .trophy-num {
-            font-size: 2.5rem;
-            font-weight: 900;
-            color: #8A5D00;
-        }
-
-        .end-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        /* ================= التذييل ونافذة سياسة الخصوصية ================= */
-        .site-footer {
-            position: relative;
-            z-index: 2;
-            width: 100%;
-            max-width: 840px;
-            padding: 0 16px 28px;
-            text-align: center;
-        }
-
-        .footer-card {
-            background: rgba(255, 255, 255, 0.94);
-            border: 3px solid #BCE5FF;
-            border-radius: 24px;
-            padding: 12px 18px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 10px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--ink-soft);
-        }
-
-        .footer-link-btn {
-            font-family: inherit;
-            font-weight: 800;
-            font-size: 0.95rem;
-            background: var(--blue-soft);
-            color: #145387;
-            border: 2px solid #9ED4FA;
-            border-radius: 14px;
-            padding: 5px 14px;
-            cursor: pointer;
-        }
-
-        .privacy-modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: rgba(20, 34, 56, 0.55);
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .privacy-modal-backdrop.open {
-            display: flex;
-        }
-
-        .privacy-modal {
-            width: 100%;
-            max-width: 540px;
-            background: #FFFFFF;
-            border: 4px solid var(--blue);
-            border-bottom: 8px solid var(--blue-dark);
-            border-radius: 28px;
-            padding: 24px 20px;
-            text-align: right;
-        }
-
-        .privacy-modal h2 {
-            font-size: 1.45rem;
-            font-weight: 900;
-            color: var(--blue-dark);
-            margin-bottom: 10px;
-        }
-
-        .privacy-list {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin: 12px 0 18px;
-            font-size: 1.03rem;
-            font-weight: 700;
-            color: var(--ink);
-            line-height: 1.6;
-        }
-
-        @media (max-width: 700px) {
-            .menu-cards { grid-template-columns: 1fr; }
-            .choices-grid { grid-template-columns: 1fr; }
-            .memory-board { grid-template-columns: repeat(3, 1fr); gap: 8px; }
-            .brand-title { font-size: 2.05rem; }
-            .question-text { font-size: 1.28rem; }
-            .sun-sticker { width: 68px; }
-            .footer-card { justify-content: center; }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hero of Manners — Kids Moral Adventure</title>
+  <meta name="description" content="A warm, story-like browser game for kids to practice kindness, honesty, and good habits, earn stars, unlock badges, and decorate their hero." />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hero of Manners — Kids Moral Adventure" />
+  <meta property="og:description" content="Play 3 gentle mini-games, earn stars, unlock achievements, and customize your hero in a privacy-friendly browser game." />
+
+  <style>
+    :root {
+      --bg-cream: #fdf7ec;
+      --bg-sky: #e7f4fb;
+      --card: #ffffff;
+      --ink: #233142;
+      --muted: #5c6f82;
+      --accent: #f4a226;
+      --accent-dark: #d9830b;
+      --mint: #2a9d8f;
+      --coral: #e76f51;
+      --lavender: #6c63ff;
+      --border: #e6dcc8;
+      --shadow: 0 10px 28px rgba(35, 49, 66, 0.08);
+      --radius: 20px;
+    }
+
+    body[data-theme="meadow"] {
+      --bg-cream: #f2fbf4;
+      --bg-sky: #dff3e6;
+      --accent: #2a9d8f;
+      --accent-dark: #1f7a70;
+    }
+
+    body[data-theme="sunset"] {
+      --bg-cream: #fff3ec;
+      --bg-sky: #fde3d7;
+      --accent: #e76f51;
+      --accent-dark: #c45438;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "Trebuchet MS", "Segoe UI", system-ui, -apple-system, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-sky) 0%, var(--bg-cream) 48%, #fffdf8 100%);
+      min-height: 100vh;
+      padding: 18px;
+    }
+
+    .app {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: var(--bg-sky);
+      display: grid;
+      place-items: center;
+      font-size: 28px;
+      border: 2px solid var(--border);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .hud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .pill {
+      background: #fff8e7;
+      border: 2px solid #f4d38d;
+      color: #6b4700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    button {
+      font: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 14px;
+      padding: 10px 15px;
+      font-weight: 700;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    button:active { transform: scale(0.97); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 0 4px 0 var(--accent-dark);
+    }
+
+    .btn-soft {
+      background: var(--bg-sky);
+      color: var(--ink);
+      border: 1.5px solid #cde2ef;
+    }
+
+    .btn-mint {
+      background: var(--mint);
+      color: #fff;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .card {
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fffcf6;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .choices {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .feedback.ok { display: block; background: #e6f7f2; color: #125c4c; border: 1.5px solid #96dac7; }
+    .feedback.try { display: block; background: #fff1eb; color: #8c341d; border: 1.5px solid #f3b8a6; }
+
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(64px, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .memory-card {
+      min-height: 78px;
+      font-size: 1.05rem;
+      background: var(--bg-sky);
+      border: 2px solid #c3dceb;
+      color: var(--ink);
+    }
+
+    .memory-card.matched {
+      background: #dff6ee;
+      border-color: #2a9d8f;
+    }
+
+    .shop-item, .badge-item {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      background: #fffcf6;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badge-item.locked {
+      opacity: 0.62;
+      background: #f5f6f8;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      box-shadow: var(--shadow);
+      display: none;
+      z-index: 50;
+    }
+
+    footer {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    dialog {
+      max-width: 500px;
+      width: calc(100% - 28px);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+  </style>
 </head>
 <body>
-
-    <!-- رسومات SVG طفولية في الخلفية -->
-    <div class="bg-scene" aria-hidden="true">
-        <svg class="cloud-left" viewBox="0 0 200 100">
-            <path fill="#FFFFFF" d="M45 85h112c21 0 38-15 38-34 0-17-13-31-30-34C157 7 137 0 116 0 92 0 72 13 65 32c-5-2-11-3-17-3-24 0-43 17-43 38 0 10 4 18 11 24-3 1-6 2-9 2z"/>
-        </svg>
-        <svg class="cloud-right" viewBox="0 0 200 100">
-            <path fill="#FFFFFF" d="M45 85h112c21 0 38-15 38-34 0-17-13-31-30-34C157 7 137 0 116 0 92 0 72 13 65 32c-5-2-11-3-17-3-24 0-43 17-43 38 0 10 4 18 11 24-3 1-6 2-9 2z"/>
-        </svg>
-        <svg class="rainbow-bg" viewBox="0 0 600 220">
-            <path d="M40 210 A260 260 0 0 1 560 210" fill="none" stroke="#FF7A7A" stroke-width="24" stroke-linecap="round"/>
-            <path d="M64 210 A236 236 0 0 1 536 210" fill="none" stroke="#FFD13B" stroke-width="24" stroke-linecap="round"/>
-            <path d="M88 210 A212 212 0 0 1 512 210" fill="none" stroke="#5CE08A" stroke-width="24" stroke-linecap="round"/>
-            <path d="M112 210 A188 188 0 0 1 488 210" fill="none" stroke="#47B5FF" stroke-width="24" stroke-linecap="round"/>
-        </svg>
-    </div>
-
-    <!-- الشريط العلوي الثابت -->
-    <header class="top-header">
-        <div class="header-inner">
-            <button type="button" id="btnHeaderHome" class="pill-btn home-btn">
-                <span>🏠</span>
-                <span>القائمة الرئيسية</span>
-            </button>
-
-            <div class="stars-badge">
-                <span>⭐</span>
-                <span id="totalStarsLabel">0</span>
-            </div>
-
-            <div class="header-controls">
-                <button type="button" id="btnMusicToggle" class="pill-btn music-on" aria-label="تشغيل أو إيقاف الموسيقى">
-                    <span id="musicIcon">🎵</span>
-                    <span id="musicText">موسيقى</span>
-                </button>
-                <button type="button" id="btnSfxToggle" class="pill-btn" aria-label="تشغيل أو إيقاف المؤثرات">
-                    <span id="sfxIcon">🔊</span>
-                </button>
-            </div>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="avatar-badge" id="heroAvatarDisplay">🦊</div>
+        <div>
+          <h1>Hero of Manners</h1>
+          <p id="heroTitleDisplay">Kindness Explorer</p>
         </div>
+      </div>
+      <div class="hud">
+        <div class="pill">⭐ <span id="starsCount">0</span> Stars</div>
+        <div class="pill">🏅 <span id="badgesCount">0</span> Badges</div>
+        <button class="btn-soft" id="soundToggle" type="button">🔊 Music: On</button>
+      </div>
     </header>
 
-    <main class="app-wrap">
+    <nav aria-label="Main navigation">
+      <button class="btn-primary" data-view="home">Home</button>
+      <button class="btn-soft" data-view="scenarios">Daily Situations</button>
+      <button class="btn-soft" data-view="sorting">Sort Behavior</button>
+      <button class="btn-soft" data-view="memory">Memory Match</button>
+      <button class="btn-mint" data-view="shop">Star Shop</button>
+      <button class="btn-soft" data-view="achievements">Achievements</button>
+    </nav>
 
-        <!-- 1. القائمة الرئيسية الخارجية -->
-        <section id="homeScreen" class="screen">
-            <div class="toy-card">
-                <div class="main-menu-banner">
-                    <!-- شمس مبتسمة SVG -->
-                    <svg class="sun-sticker" viewBox="0 0 120 120" aria-hidden="true">
-                        <g fill="#FFD13B" stroke="#E0A100" stroke-width="3">
-                            <rect x="55" y="4" width="10" height="20" rx="5"/>
-                            <rect x="55" y="96" width="10" height="20" rx="5"/>
-                            <rect x="4" y="55" width="20" height="10" rx="5"/>
-                            <rect x="96" y="55" width="20" height="10" rx="5"/>
-                            <rect x="19" y="19" width="10" height="18" rx="5" transform="rotate(-45 24 28)"/>
-                            <rect x="91" y="91" width="10" height="18" rx="5" transform="rotate(-45 96 100)"/>
-                            <rect x="91" y="19" width="10" height="18" rx="5" transform="rotate(45 96 28)"/>
-                            <rect x="19" y="91" width="10" height="18" rx="5" transform="rotate(45 24 100)"/>
-                        </g>
-                        <circle cx="60" cy="60" r="34" fill="#FFE05D" stroke="#E0A100" stroke-width="4"/>
-                        <circle cx="48" cy="54" r="4.5" fill="#243046"/>
-                        <circle cx="72" cy="54" r="4.5" fill="#243046"/>
-                        <path d="M46 68 Q60 80 74 68" fill="none" stroke="#243046" stroke-width="4.5" stroke-linecap="round"/>
-                    </svg>
+    <main class="panel" id="viewContainer"></main>
 
-                    <!-- شخصية البطل اللطيفة SVG -->
-                    <div class="hero-mascot" aria-hidden="true">
-                        <svg viewBox="0 0 140 140" width="120" height="120">
-                            <circle cx="70" cy="74" r="46" fill="#38A3F1" stroke="#1E76BD" stroke-width="5"/>
-                            <circle cx="70" cy="78" r="35" fill="#FFE8C8"/>
-                            <path d="M36 56 Q70 22 104 56 Q84 44 70 48 Q56 44 36 56 Z" fill="#FF8C42" stroke="#CC5C14" stroke-width="3"/>
-                            <polygon points="70,22 76,36 91,36 79,45 84,59 70,50 56,59 61,45 49,36 64,36" fill="#FFD13B" stroke="#D69B00" stroke-width="2.5"/>
-                            <circle cx="56" cy="74" r="6" fill="#243046"/>
-                            <circle cx="84" cy="74" r="6" fill="#243046"/>
-                            <circle cx="58" cy="72" r="2" fill="#FFFFFF"/>
-                            <circle cx="86" cy="72" r="2" fill="#FFFFFF"/>
-                            <ellipse cx="44" cy="83" rx="6" ry="3.5" fill="#FF9AA2"/>
-                            <ellipse cx="96" cy="83" rx="6" ry="3.5" fill="#FF9AA2"/>
-                            <path d="M55 90 Q70 103 85 90" fill="none" stroke="#243046" stroke-width="4.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-
-                    <h1 class="brand-title">بطل الأخلاق</h1>
-                    <p class="brand-tagline">تعلّم الصدق، التعاون، والاحترام في عالم مليء بالألوان والمرح!</p>
-
-                    <div class="menu-stats-strip">
-                        <span class="menu-chip">🌈 3 ألعاب ممتعة</span>
-                        <span class="menu-chip">🎵 موسيقى هادية للأطفال</span>
-                        <span class="menu-chip">💡 شرح بسيط عند الخطأ</span>
-                    </div>
-                </div>
-
-                <div class="menu-cards">
-                    <button type="button" id="btnOpenQuiz" class="mode-card card-quiz">
-                        <div class="mode-badge-icon">📖</div>
-                        <h2>مواقف يومية</h2>
-                        <p>8 مواقف تربوية تختار فيها التصرف الصح وتفهم السبب</p>
-                        <span class="mode-play-tag">ابدأ اللعب ▶</span>
-                    </button>
-
-                    <button type="button" id="btnOpenSort" class="mode-card card-sort">
-                        <div class="mode-badge-icon">🧺</div>
-                        <h2>افرز السلوك!</h2>
-                        <p>10 بطاقات لتفريق السلوك الحسن عن السيئ مع سلسلة نجوم</p>
-                        <span class="mode-play-tag">ابدأ الفرز ▶</span>
-                    </button>
-
-                    <button type="button" id="btnOpenMemory" class="mode-card card-memory">
-                        <div class="mode-badge-icon">🧩</div>
-                        <h2>لعبة الذاكرة</h2>
-                        <p>12 بطاقة (6 أزواج) لمطابقة الصفات الحميدة الجميلة</p>
-                        <span class="mode-play-tag">ابدأ المطابقة ▶</span>
-                    </button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. لعبة مواقف يومية -->
-        <section id="quizScreen" class="screen">
-            <div class="hud-bar">
-                <span class="hud-pill" id="quizStepLabel">الموقف 1 من 8</span>
-                <span class="hud-pill streak" id="quizStarsLabel">⭐ 0</span>
-            </div>
-
-            <div class="toy-card">
-                <div class="scene-bubble" id="quizEmoji">✏️</div>
-                <h2 class="question-text" id="quizQuestion"></h2>
-
-                <div class="choices-grid" id="quizOptions"></div>
-
-                <div class="feedback-box" id="quizFeedbackBox">
-                    <h3 id="quizFeedbackTitle"></h3>
-                    <p id="quizFeedbackText"></p>
-                    <div class="feedback-actions">
-                        <button type="button" id="btnQuizRetry" class="toy-btn btn-yellow" style="display:none;">
-                            🔄 أجرّب تاني
-                        </button>
-                        <button type="button" id="btnQuizNext" class="toy-btn btn-blue" style="display:none;">
-                            كمّل للي بعده ⬅️
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. لعبة افرز السلوك -->
-        <section id="sortScreen" class="screen">
-            <div class="hud-bar">
-                <span class="hud-pill" id="sortStepLabel">بطاقة 1 من 10</span>
-                <span class="hud-pill streak" id="sortStreakLabel">🔥 متتالي: 0</span>
-                <span class="hud-pill" id="sortStarsLabel">⭐ 0</span>
-            </div>
-
-            <div class="sort-card" id="sortCard">
-                <div class="scene-bubble" id="sortEmoji">🤝</div>
-                <div class="sort-title" id="sortWord">التعاون</div>
-
-                <div class="feedback-box" id="sortFeedbackBox" style="width:100%; margin-top:16px;">
-                    <h3 id="sortFeedbackTitle"></h3>
-                    <p id="sortFeedbackText"></p>
-                    <div class="feedback-actions">
-                        <button type="button" id="btnSortContinue" class="toy-btn btn-blue">
-                            كمّل ⬅️
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="sort-actions" id="sortActionsRow">
-                <button type="button" id="btnPickGood" class="toy-btn btn-green">
-                    <span style="font-size:1.75rem;">🌟</span>
-                    <span>سلوك حسن</span>
-                </button>
-                <button type="button" id="btnPickBad" class="toy-btn btn-coral">
-                    <span style="font-size:1.75rem;">🚫</span>
-                    <span>سلوك سيئ</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- 4. لعبة الذاكرة -->
-        <section id="memoryScreen" class="screen">
-            <div class="hud-bar">
-                <span class="hud-pill" id="memPairsLabel">أزواج: 0 / 6</span>
-                <span class="hud-pill" id="memMovesLabel">محاولات: 0</span>
-                <span class="hud-pill streak" id="memStarsLabel">⭐ 0</span>
-            </div>
-
-            <div class="toy-card">
-                <h2 style="font-size:1.3rem; font-weight:900; color:var(--blue-dark);">
-                    اقلب كل كرتين متشابهين واجمع الصفات الحميدة!
-                </h2>
-                <div class="memory-board" id="memoryBoard"></div>
-            </div>
-        </section>
-
-        <!-- 5. شاشة النهاية -->
-        <section id="endScreen" class="screen">
-            <div class="toy-card">
-                <div class="scene-bubble">🏅</div>
-                <h2 id="endTitle" style="font-size:2.1rem; font-weight:900; color:var(--green-dark); margin-bottom:6px;">
-                    أحسنت يا بطل!
-                </h2>
-                <p id="endSubtitle" style="font-size:1.15rem; font-weight:700; color:var(--ink-soft);">
-                    أنهيت الجولة وتعلمت صفة جميلة جديدة.
-                </p>
-
-                <div class="trophy-box">
-                    <div style="font-weight:800; color:#8A5D00; margin-bottom:4px;">النجوم المكتسبة</div>
-                    <div class="trophy-num" id="endStarsNum">⭐ +0</div>
-                    <div id="endExtraText" style="font-weight:700; color:var(--ink-soft); margin-top:4px;"></div>
-                </div>
-
-                <div class="end-actions">
-                    <button type="button" id="btnPlayAgain" class="toy-btn btn-yellow">
-                        🔄 العب تاني
-                    </button>
-                    <button type="button" id="btnEndHome" class="toy-btn btn-blue">
-                        🏠 القائمة الرئيسية
-                    </button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- تذييل بسيط للأهالي والأطفال -->
-    <footer class="site-footer">
-        <div class="footer-card">
-            <span>🛡️ لعبة آمنة للأطفال — بدون إعلانات أو تتبع</span>
-            <button type="button" id="btnOpenPrivacy" class="footer-link-btn">سياسة الخصوصية</button>
-        </div>
+    <footer>
+      <span>No accounts, no ads, and no tracking. Stars &amp; unlocks stay on this device.</span>
+      <button class="btn-soft" id="privacyBtn" type="button">Privacy Policy</button>
     </footer>
+  </div>
 
-    <!-- نافذة سياسة الخصوصية -->
-    <div id="privacyModal" class="privacy-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
-        <div class="privacy-modal">
-            <h2 id="privacyTitle">🛡️ سياسة الخصوصية للأطفال والأهالي</h2>
-            <p style="font-weight:700; color:var(--ink-soft); line-height:1.6;">
-                نحرص في لعبة <strong>«بطل الأخلاق»</strong> على راحة وأمان طفلك:
-            </p>
-            <ul class="privacy-list">
-                <li>✅ <strong>لا نجمع أي بيانات شخصية:</strong> لا نطلب اسماً أو بريداً إلكترونياً أو موقعاً جغرافياً أو صوراً.</li>
-                <li>✅ <strong>بدون تتبع أو أطراف ثالثة:</strong> لا توجد أدوات تتبع إعلانية أو ملفات تعريف ارتباط خارجية.</li>
-                <li>✅ <strong>حفظ النجوم محلياً فقط:</strong> يتم حفظ رصيد النجوم على جهازك فقط عبر التخزين المحلي للمتصفح (localStorage).</li>
-            </ul>
-            <div style="text-align:center;">
-                <button type="button" id="btnClosePrivacy" class="toy-btn btn-blue">فهمت، إغلاق</button>
+  <div class="toast" id="toast"></div>
+
+  <dialog id="privacyDialog">
+    <h3>Privacy Policy (Kids &amp; Parents)</h3>
+    <p><strong>Hero of Manners</strong> does not collect names, emails, locations, or advertising identifiers. Your star balance, unlocked badges, hero buddy, and background theme are stored locally in your browser via <code>localStorage</code>.</p>
+    <form method="dialog">
+      <button class="btn-primary" type="submit">Got it</button>
+    </form>
+  </dialog>
+
+  <script>
+    const STORAGE_KEY = "hero_of_manners_v1";
+
+    const DEFAULT_STATE = {
+      stars: 0,
+      totalEarned: 0,
+      gamesCompleted: { scenarios: 0, sorting: 0, memory: 0 },
+      equippedAvatar: "🦊",
+      equippedTitle: "Kindness Explorer",
+      theme: "default",
+      ownedItems: ["avatar_fox", "theme_default"],
+      unlockedBadges: [],
+      musicOn: true
+    };
+
+    const SHOP_ITEMS = [
+      { id: "avatar_fox", type: "avatar", value: "🦊", label: "Sunny Fox", price: 0, desc: "Starter buddy" },
+      { id: "avatar_owl", type: "avatar", value: "🦉", label: "Wise Owl", price: 15, desc: "Loves honest answers" },
+      { id: "avatar_panda", type: "avatar", value: "🐼", label: "Gentle Panda", price: 25, desc: "Shares with everyone" },
+      { id: "avatar_unicorn", type: "avatar", value: "🦄", label: "Star Unicorn", price: 40, desc: "Sparkly kindness hero" },
+      { id: "theme_default", type: "theme", value: "default", label: "Sky & Cream", price: 0, desc: "Classic storybook look" },
+      { id: "theme_meadow", type: "theme", value: "meadow", label: "Meadow Breeze", price: 20, desc: "Soft green park theme" },
+      { id: "theme_sunset", type: "theme", value: "sunset", label: "Warm Sunset", price: 30, desc: "Cozy peach & coral glow" }
+    ];
+
+    const ACHIEVEMENTS = [
+      { id: "first_star", title: "First Spark", desc: "Earn your first 5 stars", check: s => s.totalEarned >= 5 },
+      { id: "helper_20", title: "Kindness Helper", desc: "Earn 20 total stars", check: s => s.totalEarned >= 20 },
+      { id: "scenario_pro", title: "Story Solver", desc: "Finish a Daily Situations round", check: s => s.gamesCompleted.scenarios >= 1 },
+      { id: "sorter_pro", title: "Habit Sorter", desc: "Finish a Sort Behavior round", check: s => s.gamesCompleted.sorting >= 1 },
+      { id: "memory_pro", title: "Sharp Mind", desc: "Finish a Memory Match round", check: s => s.gamesCompleted.memory >= 1 },
+      { id: "shopper", title: "First Unlock", desc: "Buy a buddy or theme in the Star Shop", check: s => s.ownedItems.length > 2 }
+    ];
+
+    const SCENARIOS = [
+      {
+        q: "Your classmate drops their crayons. What do you do?",
+        options: [
+          { text: "Help pick them up and smile", ok: true, why: "Helping others makes school friendlier and builds trust." },
+          { text: "Walk away and laugh", ok: false, why: "Laughing when someone struggles hurts feelings. Helping is the kind choice." }
+        ]
+      },
+      {
+        q: "You accidentally broke a mug at home. What is best?",
+        options: [
+          { text: "Tell the truth and say sorry", ok: true, why: "Honesty takes courage and helps everyone fix the mistake together." },
+          { text: "Blame your little brother", ok: false, why: "Blaming someone else isn't fair. Owning up shows real bravery." }
+        ]
+      },
+      {
+        q: "Everyone wants a turn on the swing. How do you act?",
+        options: [
+          { text: "Count to 20, then pass the turn", ok: true, why: "Sharing turns lets everyone enjoy playtime." },
+          { text: "Stay on it and ignore the line", ok: false, why: "Taking all the time leaves friends out. Sharing makes games better." }
+        ]
+      }
+    ];
+
+    const SORT_ITEMS = [
+      { text: "Saying 'please' and 'thank you'", good: true, why: "Polite words show respect." },
+      { text: "Interrupting when someone speaks", good: false, why: "Waiting your turn helps everyone listen." },
+      { text: "Returning a lost pencil", good: true, why: "Honesty keeps belongings safe." },
+      { text: "Pushing in line", good: false, why: "Lines keep things fair and safe." }
+    ];
+
+    let state = loadState();
+    let audioCtx = null;
+    let musicTimer = null;
+
+    function loadState() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "null");
+        return {
+          ...DEFAULT_STATE,
+          ...(raw || {}),
+          gamesCompleted: { ...DEFAULT_STATE.gamesCompleted, ...(raw?.gamesCompleted || {}) },
+          ownedItems: Array.isArray(raw?.ownedItems) && raw.ownedItems.length ? raw.ownedItems : [...DEFAULT_STATE.ownedItems],
+          unlockedBadges: Array.isArray(raw?.unlockedBadges) ? raw.unlockedBadges : []
+        };
+      } catch {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.style.display = "block";
+      clearTimeout(el._t);
+      el._t = setTimeout(() => { el.style.display = "none"; }, 2600);
+    }
+
+    function playTone(freq = 523.25, duration = 0.14) {
+      if (!state.musicOn) return;
+      try {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = freq;
+        gain.gain.value = 0.04;
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch {}
+    }
+
+    function startGentleMusic() {
+      clearInterval(musicTimer);
+      if (!state.musicOn) return;
+      const notes = [523.25, 587.33, 659.25, 587.33, 783.99, 659.25];
+      let idx = 0;
+      musicTimer = setInterval(() => {
+        if (document.hidden || !state.musicOn || !audioCtx) return;
+        playTone(notes[idx % notes.length], 0.18);
+        idx++;
+      }, 1400);
+    }
+
+    function checkAchievements() {
+      let newlyUnlocked = [];
+      for (const badge of ACHIEVEMENTS) {
+        if (!state.unlockedBadges.includes(badge.id) && badge.check(state)) {
+          state.unlockedBadges.push(badge.id);
+          newlyUnlocked.push(badge.title);
+        }
+      }
+      if (newlyUnlocked.length) {
+        saveState();
+        playTone(784, 0.22);
+        showToast("🏅 New Badge: " + newlyUnlocked.join(", "));
+      }
+    }
+
+    function awardStars(amount, reason = "") {
+      state.stars += amount;
+      state.totalEarned += amount;
+      checkAchievements();
+      saveState();
+      updateHud();
+      playTone(659.25, 0.15);
+      showToast(`+${amount} Stars! ${reason}`);
+    }
+
+    function updateHud() {
+      document.getElementById("starsCount").textContent = state.stars;
+      document.getElementById("badgesCount").textContent = state.unlockedBadges.length;
+      document.getElementById("heroAvatarDisplay").textContent = state.equippedAvatar;
+      document.getElementById("heroTitleDisplay").textContent = state.equippedTitle;
+      document.getElementById("soundToggle").textContent = state.musicOn ? "🔊 Music: On" : "🔇 Music: Off";
+      document.body.dataset.theme = state.theme;
+    }
+
+    function render(view = "home") {
+      updateHud();
+      const container = document.getElementById("viewContainer");
+
+      if (view === "home") {
+        container.innerHTML = `
+          <h2>Welcome, ${state.equippedTitle}!</h2>
+          <p>Earn stars by playing gently, then visit the <strong>Star Shop</strong> to unlock new buddies and themes or collect <strong>Achievements</strong>.</p>
+          <div class="grid-3">
+            <div class="card">
+              <div><strong>📖 Daily Situations</strong><p>Pick kind choices and learn why they matter.</p></div>
+              <button class="btn-primary" onclick="render('scenarios')">Play (+5–15 ⭐)</button>
             </div>
-        </div>
-    </div>
+            <div class="card">
+              <div><strong>🧺 Sort Behavior</strong><p>Separate helpful habits from tricky ones.</p></div>
+              <button class="btn-primary" onclick="render('sorting')">Play (+8 ⭐)</button>
+            </div>
+            <div class="card">
+              <div><strong>🃏 Memory Match</strong><p>Match virtue pairs to win a star burst.</p></div>
+              <button class="btn-primary" onclick="render('memory')">Play (+10 ⭐)</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
 
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            "use strict";
-
-            // =====================================================
-            // 1. البيانات التعليمية للـ 3 ألعاب
-            // =====================================================
-            var quizData = [
-                {
-                    emoji: "✏️",
-                    question: "وجدت قلماً واقعاً على الأرض في الفصل، ماذا تفعل؟",
-                    options: [
-                        {
-                            text: "أسلّمه للمعلّم أو أبحث عن صاحبه",
-                            correct: true,
-                            reason: "رائع! الأمانة تجعل الجميع يثق بك ويحبك."
-                        },
-                        {
-                            text: "أضعه في حقيبتي ولا أخبر أحداً",
-                            correct: false,
-                            reason: "صاحب القلم سيبحث عنه ويحزن لفقده. إرجاع الأمانة تصرف جميل."
-                        }
-                    ]
-                },
-                {
-                    emoji: "🧸",
-                    question: "يريد صديقك اللعب بسيارتك المفضلة، ماذا تفعل؟",
-                    options: [
-                        {
-                            text: "أشاركه اللعب ونتبادل الأدوار",
-                            correct: true,
-                            reason: "ممتاز! المشاركة تصنع صداقات جميلة وتزيد المرح."
-                        },
-                        {
-                            text: "أرفض وأخبئه عنه تماماً",
-                            correct: false,
-                            reason: "الحرمان يزعل صديقك؛ اللعب معاً يكون أجمل وألطف."
-                        }
-                    ]
-                },
-                {
-                    emoji: "🥛",
-                    question: "انقلب كوب العصير منك دون قصد، ماذا تفعل؟",
-                    options: [
-                        {
-                            text: "أقول الصدق وأعتذر وأساعد في التنظيف",
-                            correct: true,
-                            reason: "بطل شجاع! الصدق والاعتذار يحلّان المشكلة بسرعة."
-                        },
-                        {
-                            text: "أدّعي أن شخصاً آخر فعل ذلك",
-                            correct: false,
-                            reason: "الكذب يزعج من نحبهم وقد يظلم بريئاً؛ الصدق دائماً أفضل."
-                        }
-                    ]
-                },
-                {
-                    emoji: "🏠",
-                    question: "ألعابك مبعثرة في الغرفة ووالدتك متعبة، ماذا تفعل؟",
-                    options: [
-                        {
-                            text: "أرتّب ألعابي وأساعدها بابتسامة",
-                            correct: true,
-                            reason: "يا له من تعاون رائع! مساعدة الأسرة تفرح الجميع."
-                        },
-                        {
-                            text: "أتركها وأذهب لمشاهدة التلفاز",
-                            correct: false,
-                            reason: "ترك الفوضى يزيد تعب والدتك؛ التعاون يجعل البيت نظيفاً ومريحاً."
-                        }
-                    ]
-                },
-                {
-                    emoji: "🍌",
-                    question: "انتهيت من أكل الموزة في الحديقة، أين تضع القشر؟",
-                    options: [
-                        {
-                            text: "في سلة المهملات القريبة",
-                            correct: true,
-                            reason: "ممتاز! النظافة تحمي حديقتنا وتجعلها جميلة."
-                        },
-                        {
-                            text: "أرميه على العشب أو الممر",
-                            correct: false,
-                            reason: "رمي القشر يلوّث المكان وقد يزلق أحداً؛ السلة هي المكان الصحيح."
-                        }
-                    ]
-                },
-                {
-                    emoji: "👵",
-                    question: "دخل جدك الغرفة ولم يجد مقعداً خالياً، ماذا تفعل؟",
-                    options: [
-                        {
-                            text: "أقف وأدعوه للجلوس في مكاني",
-                            correct: true,
-                            reason: "أخلاق رفيعة! احترام الكبار ومساعدتهم صفة عظيمة."
-                        },
-                        {
-                            text: "أبقى جالساً ولا ألتفت إليه",
-                            correct: false,
-                            reason: "الكبار يتعبون من الوقوف أسرع؛ إفساح المجال لهم يدل على الاحترام."
-                        }
-                    ]
-                },
-                {
-                    emoji: "📚",
-                    question: "اصطدمت بزميلك عن غير قصد فسقطت كتبه، ماذا تفعل؟",
-                    options: [
-                        {
-                            text: "أعتذر فوراً وأساعده في جمعها",
-                            correct: true,
-                            reason: "جميل جداً! الاعتذار السريع يحافظ على المحبة بين الأصدقاء."
-                        },
-                        {
-                            text: "أضحك وأركض بعيداً",
-                            correct: false,
-                            reason: "الضحك وقت الخطأ يجرح مشاعر زميلك؛ الاعتذار هو التصرف الصحيح."
-                        }
-                    ]
-                },
-                {
-                    emoji: "🚶‍♂️",
-                    question: "تنتظر دورك في صف المقصف المدرسي، ماذا تفعل؟",
-                    options: [
-                        {
-                            text: "أبقى هادئاً وأنتظر دوري بنظام",
-                            correct: true,
-                            reason: "رائع! الهدوء والنظام يجعلان الجميع يصلون بأمان."
-                        },
-                        {
-                            text: "أدفع من أمامي لأصل أولاً",
-                            correct: false,
-                            reason: "التدافع يسبب الأذى ويزعج الآخرين؛ انتظار الدور أجمل."
-                        }
-                    ]
-                }
-            ];
-
-            var sortData = [
-                { emoji: "🗣️", word: "الصدق", isGood: true, explain: "قول الحقيقة يبني الثقة ويريح القلب." },
-                { emoji: "🤝", word: "التعاون", isGood: true, explain: "العمل معاً يجعل المهام أسهل وأمتع." },
-                { emoji: "🧹", word: "النظافة", isGood: true, explain: "النظافة تحفظ صحتنا وتجمّل مكاننا." },
-                { emoji: "💛", word: "المساعدة", isGood: true, explain: "مساعدة الآخرين تنشر الفرح والمحبة." },
-                { emoji: "🚪", word: "الاستئذان", isGood: true, explain: "الاستئذان يعبر عن الذوق واحترام خصوصية الناس." },
-                { emoji: "🤥", word: "الكذب", isGood: false, explain: "الكذب يضعف الثقة ويزعج من حولنا." },
-                { emoji: "😤", word: "الأنانية", isGood: false, explain: "حب النفس فقط يبعد الأصدقاء ويفسد اللعب." },
-                { emoji: "🗑️", word: "رمي القمامة", isGood: false, explain: "رمي القمامة يلوّث البيئة ويؤذي المارة." },
-                { emoji: "📢", word: "الصراخ", isGood: false, explain: "الصراخ يزعج الآخرين؛ الكلام الهادئ أفضل." },
-                { emoji: "😝", word: "السخرية", isGood: false, explain: "السخرية تجرح المشاعر؛ الكلمة الطيبة أجمل." }
-            ];
-
-            var memoryTraits = [
-                { id: 1, name: "الصدق", emoji: "🗣️" },
-                { id: 2, name: "التعاون", emoji: "🤝" },
-                { id: 3, name: "الأمانة", emoji: "💎" },
-                { id: 4, name: "النظافة", emoji: "🧹" },
-                { id: 5, name: "الاحترام", emoji: "😊" },
-                { id: 6, name: "المشاركة", emoji: "🎁" }
-            ];
-
-            // =====================================================
-            // 2. الحالة العامة والتخزين المحلي والموسيقى الهادئة
-            // =====================================================
-            var STORAGE_KEY = "ethics_hero_total_stars_v1";
-            var totalStars = loadSavedStars();
-            var musicOn = true;
-            var sfxOn = true;
-            var activeMode = "";
-
-            var audioCtx = null;
-            var musicTimer = null;
-            var melodyStep = 0;
-            var lullabyNotes = [523.25, 659.25, 783.99, 880.00, 783.99, 659.25, 587.33, 698.46];
-
-            var quizIdx = 0;
-            var quizStars = 0;
-            var quizSolved = false;
-
-            var sortDeck = [];
-            var sortIdx = 0;
-            var sortStars = 0;
-            var sortStreak = 0;
-            var sortLocked = false;
-
-            var memFlipped = [];
-            var memMatched = 0;
-            var memMoves = 0;
-            var memStars = 0;
-            var memLocked = false;
-
-            // مراجع العناصر
-            var totalStarsLabel = document.getElementById("totalStarsLabel");
-            var btnMusicToggle = document.getElementById("btnMusicToggle");
-            var musicIcon = document.getElementById("musicIcon");
-            var musicText = document.getElementById("musicText");
-            var sfxIcon = document.getElementById("sfxIcon");
-
-            var privacyModal = document.getElementById("privacyModal");
-            var btnOpenPrivacy = document.getElementById("btnOpenPrivacy");
-            var btnClosePrivacy = document.getElementById("btnClosePrivacy");
-
-            var quizStepLabel = document.getElementById("quizStepLabel");
-            var quizStarsLabel = document.getElementById("quizStarsLabel");
-            var quizEmoji = document.getElementById("quizEmoji");
-            var quizQuestion = document.getElementById("quizQuestion");
-            var quizOptions = document.getElementById("quizOptions");
-            var quizFeedbackBox = document.getElementById("quizFeedbackBox");
-            var quizFeedbackTitle = document.getElementById("quizFeedbackTitle");
-            var quizFeedbackText = document.getElementById("quizFeedbackText");
-            var btnQuizRetry = document.getElementById("btnQuizRetry");
-            var btnQuizNext = document.getElementById("btnQuizNext");
-
-            var sortStepLabel = document.getElementById("sortStepLabel");
-            var sortStreakLabel = document.getElementById("sortStreakLabel");
-            var sortStarsLabel = document.getElementById("sortStarsLabel");
-            var sortCard = document.getElementById("sortCard");
-            var sortEmoji = document.getElementById("sortEmoji");
-            var sortWord = document.getElementById("sortWord");
-            var sortFeedbackBox = document.getElementById("sortFeedbackBox");
-            var sortFeedbackTitle = document.getElementById("sortFeedbackTitle");
-            var sortFeedbackText = document.getElementById("sortFeedbackText");
-            var sortActionsRow = document.getElementById("sortActionsRow");
-            var btnSortContinue = document.getElementById("btnSortContinue");
-
-            var memPairsLabel = document.getElementById("memPairsLabel");
-            var memMovesLabel = document.getElementById("memMovesLabel");
-            var memStarsLabel = document.getElementById("memStarsLabel");
-            var memoryBoard = document.getElementById("memoryBoard");
-
-            var endTitle = document.getElementById("endTitle");
-            var endSubtitle = document.getElementById("endSubtitle");
-            var endStarsNum = document.getElementById("endStarsNum");
-            var endExtraText = document.getElementById("endExtraText");
-
-            function loadSavedStars() {
-                try {
-                    var raw = window.localStorage.getItem(STORAGE_KEY);
-                    var parsed = parseInt(raw, 10);
-                    return (!isNaN(parsed) && parsed >= 0) ? parsed : 0;
-                } catch (e) {
-                    return 0;
-                }
-            }
-
-            function saveStars(value) {
-                try {
-                    window.localStorage.setItem(STORAGE_KEY, String(value));
-                } catch (e) {
-                    // تجاهل الخطأ في حال منع التخزين المحلي
-                }
-            }
-
-            function ensureAudio() {
-                try {
-                    var AudioClass = window.AudioContext || window.webkitAudioContext;
-                    if (!AudioClass) return null;
-                    if (!audioCtx) {
-                        audioCtx = new AudioClass();
-                    }
-                    if (audioCtx.state === "suspended") {
-                        audioCtx.resume();
-                    }
-                    return audioCtx;
-                } catch (e) {
-                    return null;
-                }
-            }
-
-            function playGentleNote(freq, duration, volume) {
-                try {
-                    var ctx = ensureAudio();
-                    if (!ctx) return;
-                    var now = ctx.currentTime;
-                    var osc = ctx.createOscillator();
-                    var gain = ctx.createGain();
-                    osc.type = "sine";
-                    osc.frequency.setValueAtTime(freq, now);
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(volume || 0.035, now + 0.03);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + (duration || 0.45));
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + (duration || 0.48));
-                } catch (e) {
-                    // حماية كاملة
-                }
-            }
-
-            function startBackgroundMusic() {
-                stopBackgroundMusic();
-                if (!musicOn) return;
-                musicTimer = setInterval(function () {
-                    if (!musicOn) return;
-                    var freq = lullabyNotes[melodyStep % lullabyNotes.length];
-                    melodyStep += 1;
-                    playGentleNote(freq, 0.42, 0.025);
-                }, 620);
-            }
-
-            function stopBackgroundMusic() {
-                if (musicTimer) {
-                    clearInterval(musicTimer);
-                    musicTimer = null;
-                }
-            }
-
-            function updateMusicUI() {
-                if (musicOn) {
-                    btnMusicToggle.className = "pill-btn music-on";
-                    musicIcon.textContent = "🎵";
-                    musicText.textContent = "موسيقى";
-                    startBackgroundMusic();
-                } else {
-                    btnMusicToggle.className = "pill-btn music-off";
-                    musicIcon.textContent = "🔇";
-                    musicText.textContent = "متوقفة";
-                    stopBackgroundMusic();
-                }
-            }
-
-            function playSfx(kind) {
-                if (!sfxOn) return;
-                try {
-                    var notes = (kind === "good") ? [523.25, 659.25, 783.99] :
-                                (kind === "win")  ? [523.25, 659.25, 783.99, 1046.5] : [310, 240];
-                    for (var i = 0; i < notes.length; i++) {
-                        (function (freq, idx) {
-                            setTimeout(function () {
-                                playGentleNote(freq, 0.22, kind === "wrong" ? 0.05 : 0.08);
-                            }, idx * 95);
-                        })(notes[i], i);
-                    }
-                } catch (e) {
-                    // حماية كاملة
-                }
-            }
-
-            // =====================================================
-            // 3. التنقل والخلط والنجوم
-            // =====================================================
-            function openScreen(screenId) {
-                var screens = ["homeScreen", "quizScreen", "sortScreen", "memoryScreen", "endScreen"];
-                for (var i = 0; i < screens.length; i++) {
-                    var el = document.getElementById(screens[i]);
-                    if (el) {
-                        el.style.display = (screens[i] === screenId) ? "block" : "none";
-                    }
-                }
-                window.scrollTo(0, 0);
-            }
-
-            function addTotalStars(n) {
-                totalStars += n;
-                totalStarsLabel.textContent = totalStars;
-                saveStars(totalStars);
-            }
-
-            function shuffle(arr) {
-                var copy = arr.slice();
-                for (var i = copy.length - 1; i > 0; i--) {
-                    var j = Math.floor(Math.random() * (i + 1));
-                    var tmp = copy[i];
-                    copy[i] = copy[j];
-                    copy[j] = tmp;
-                }
-                return copy;
-            }
-
-            function finishRound(title, subtitle, earned, extra) {
-                endTitle.textContent = title;
-                endSubtitle.textContent = subtitle;
-                endStarsNum.textContent = "⭐ +" + earned;
-                endExtraText.textContent = extra || "";
-                openScreen("endScreen");
-                playSfx("win");
-            }
-
-            // =====================================================
-            // 4. اللعبة 1: مواقف يومية
-            // =====================================================
-            function startQuiz() {
-                activeMode = "quiz";
-                quizIdx = 0;
-                quizStars = 0;
-                quizStarsLabel.textContent = "⭐ 0";
-                openScreen("quizScreen");
-                renderQuizStep();
-            }
-
-            function renderQuizStep() {
-                quizSolved = false;
-                var item = quizData[quizIdx];
-                quizStepLabel.textContent = "الموقف " + (quizIdx + 1) + " من " + quizData.length;
-                quizEmoji.textContent = item.emoji;
-                quizQuestion.textContent = item.question;
-
-                quizFeedbackBox.style.display = "none";
-                quizFeedbackBox.className = "feedback-box";
-                btnQuizRetry.style.display = "none";
-                btnQuizNext.style.display = "none";
-
-                quizOptions.innerHTML = "";
-                shuffle(item.options).forEach(function (opt) {
-                    var btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.className = "choice-btn";
-                    btn.textContent = opt.text;
-                    btn.addEventListener("click", function () {
-                        handleQuizChoice(opt, btn);
-                    });
-                    quizOptions.appendChild(btn);
-                });
-            }
-
-            function handleQuizChoice(opt, btn) {
-                if (quizSolved) return;
-
-                if (opt.correct) {
-                    quizSolved = true;
-                    quizStars += 10;
-                    addTotalStars(10);
-                    quizStarsLabel.textContent = "⭐ " + quizStars;
-                    btn.classList.add("correct");
-
-                    var all = quizOptions.querySelectorAll("button");
-                    for (var i = 0; i < all.length; i++) {
-                        all[i].disabled = true;
-                    }
-
-                    quizFeedbackBox.className = "feedback-box good";
-                    quizFeedbackBox.style.display = "block";
-                    quizFeedbackTitle.textContent = "ممتاز يا بطل! (+10 نجوم)";
-                    quizFeedbackText.textContent = opt.reason;
-
-                    btnQuizRetry.style.display = "none";
-                    btnQuizNext.textContent = (quizIdx === quizData.length - 1) ? "شوف النتيجة 🏅" : "كمّل للي بعده ⬅️";
-                    btnQuizNext.style.display = "inline-flex";
-                    playSfx("good");
-                } else {
-                    btn.classList.add("wrong");
-                    btn.disabled = true;
-
-                    quizFeedbackBox.className = "feedback-box wrong";
-                    quizFeedbackBox.style.display = "block";
-                    quizFeedbackTitle.textContent = "لماذا هذا التصرف غير مناسب؟";
-                    quizFeedbackText.textContent = opt.reason;
-
-                    btnQuizRetry.style.display = "inline-flex";
-                    btnQuizNext.textContent = (quizIdx === quizData.length - 1) ? "شوف النتيجة 🏅" : "كمّل للي بعده ⬅️";
-                    btnQuizNext.style.display = "inline-flex";
-                    playSfx("wrong");
-                }
-            }
-
-            function nextQuizStep() {
-                quizIdx += 1;
-                if (quizIdx < quizData.length) {
-                    renderQuizStep();
-                } else {
-                    finishRound(
-                        "رائع يا بطل المواقف!",
-                        "أنهيت كل المواقف اليومية وتعلمت تصرفات جميلة.",
-                        quizStars,
-                        "عدد المواقف: " + quizData.length
-                    );
-                }
-            }
-
-            // =====================================================
-            // 5. اللعبة 2: افرز السلوك!
-            // =====================================================
-            function startSort() {
-                activeMode = "sort";
-                sortDeck = shuffle(sortData);
-                sortIdx = 0;
-                sortStars = 0;
-                sortStreak = 0;
-                sortStarsLabel.textContent = "⭐ 0";
-                sortStreakLabel.textContent = "🔥 متتالي: 0";
-                openScreen("sortScreen");
-                renderSortStep();
-            }
-
-            function renderSortStep() {
-                sortLocked = false;
-                var item = sortDeck[sortIdx];
-                sortStepLabel.textContent = "بطاقة " + (sortIdx + 1) + " من " + sortDeck.length;
-                sortEmoji.textContent = item.emoji;
-                sortWord.textContent = item.word;
-                sortCard.className = "sort-card";
-                sortFeedbackBox.style.display = "none";
-                sortActionsRow.style.display = "grid";
-            }
-
-            function handleSortPick(pickedGood) {
-                if (sortLocked) return;
-                sortLocked = true;
-
-                var item = sortDeck[sortIdx];
-                var ok = (pickedGood === item.isGood);
-
-                if (ok) {
-                    sortStreak += 1;
-                    var bonus = (sortStreak >= 3) ? 8 : 5;
-                    sortStars += bonus;
-                    addTotalStars(bonus);
-                    sortStarsLabel.textContent = "⭐ " + sortStars;
-                    sortStreakLabel.textContent = "🔥 متتالي: " + sortStreak;
-
-                    sortCard.className = "sort-card good";
-                    sortFeedbackBox.className = "feedback-box good";
-                    sortFeedbackTitle.textContent = "أحسنت! (+" + bonus + " نجوم)";
-                    sortFeedbackText.textContent = item.explain;
-                    playSfx("good");
-                } else {
-                    sortStreak = 0;
-                    sortStreakLabel.textContent = "🔥 متتالي: 0";
-
-                    sortCard.className = "sort-card wrong";
-                    sortFeedbackBox.className = "feedback-box wrong";
-                    sortFeedbackTitle.textContent = item.isGood
-                        ? "«" + item.word + "» سلوك حسن 🌟"
-                        : "«" + item.word + "» سلوك سيئ 🚫";
-                    sortFeedbackText.textContent = item.explain;
-                    playSfx("wrong");
-                }
-
-                sortActionsRow.style.display = "none";
-                sortFeedbackBox.style.display = "block";
-            }
-
-            function nextSortStep() {
-                sortIdx += 1;
-                if (sortIdx < sortDeck.length) {
-                    renderSortStep();
-                } else {
-                    finishRound(
-                        "ممتاز يا بطل الفرز!",
-                        "فرّزت كل البطاقات وفهمت الفرق بين السلوك الحسن والسيئ.",
-                        sortStars,
-                        "عدد البطاقات: " + sortDeck.length
-                    );
-                }
-            }
-
-            // =====================================================
-            // 6. اللعبة 3: لعبة الذاكرة
-            // =====================================================
-            function startMemory() {
-                activeMode = "memory";
-                memFlipped = [];
-                memMatched = 0;
-                memMoves = 0;
-                memStars = 0;
-                memLocked = false;
-
-                memPairsLabel.textContent = "أزواج: 0 / " + memoryTraits.length;
-                memMovesLabel.textContent = "محاولات: 0";
-                memStarsLabel.textContent = "⭐ 0";
-
-                var deck = [];
-                memoryTraits.forEach(function (t) {
-                    deck.push({ id: t.id, name: t.name, emoji: t.emoji });
-                    deck.push({ id: t.id, name: t.name, emoji: t.emoji });
-                });
-
-                memoryBoard.innerHTML = "";
-                shuffle(deck).forEach(function (cardData) {
-                    var card = document.createElement("div");
-                    card.className = "flip-card";
-                    card.dataset.pairId = String(cardData.id);
-                    card.innerHTML =
-                        '<div class="flip-inner">' +
-                            '<div class="flip-face flip-front">★</div>' +
-                            '<div class="flip-face flip-back">' +
-                                '<div class="flip-emoji">' + cardData.emoji + '</div>' +
-                                '<div class="flip-label">' + cardData.name + '</div>' +
-                            '</div>' +
-                        '</div>';
-
-                    card.addEventListener("click", function () {
-                        handleMemoryFlip(card);
-                    });
-                    memoryBoard.appendChild(card);
-                });
-
-                openScreen("memoryScreen");
-            }
-
-            function handleMemoryFlip(card) {
-                if (memLocked) return;
-                if (card.classList.contains("flipped") || card.classList.contains("matched")) return;
-
-                card.classList.add("flipped");
-                memFlipped.push(card);
-
-                if (memFlipped.length === 2) {
-                    memLocked = true;
-                    memMoves += 1;
-                    memMovesLabel.textContent = "محاولات: " + memMoves;
-
-                    var a = memFlipped[0];
-                    var b = memFlipped[1];
-
-                    if (a.dataset.pairId === b.dataset.pairId) {
-                        setTimeout(function () {
-                            a.classList.add("matched");
-                            b.classList.add("matched");
-                            memMatched += 1;
-                            memStars += 10;
-                            addTotalStars(10);
-
-                            memPairsLabel.textContent = "أزواج: " + memMatched + " / " + memoryTraits.length;
-                            memStarsLabel.textContent = "⭐ " + memStars;
-                            playSfx("good");
-
-                            memFlipped = [];
-                            memLocked = false;
-
-                            if (memMatched === memoryTraits.length) {
-                                setTimeout(function () {
-                                    finishRound(
-                                        "ذاكرة قوية جداً!",
-                                        "طابقت كل الصفات الحميدة بنجاح.",
-                                        memStars,
-                                        "عدد المحاولات: " + memMoves
-                                    );
-                                }, 420);
-                            }
-                        }, 300);
-                    } else {
-                        setTimeout(function () {
-                            playSfx("wrong");
-                            a.classList.remove("flipped");
-                            b.classList.remove("flipped");
-                            memFlipped = [];
-                            memLocked = false;
-                        }, 750);
-                    }
-                }
-            }
-
-            // =====================================================
-            // 7. ربط الأزرار عبر addEventListener
-            // =====================================================
-            document.getElementById("btnHeaderHome").addEventListener("click", function () {
-                ensureAudio();
-                openScreen("homeScreen");
+      if (view === "scenarios") {
+        let idx = 0;
+        let roundStars = 0;
+        const draw = () => {
+          if (idx >= SCENARIOS.length) {
+            state.gamesCompleted.scenarios += 1;
+            awardStars(roundStars, "Situations complete");
+            container.innerHTML = `<h3>Great job!</h3><p>You earned <strong>${roundStars} stars</strong> in this round.</p><button class="btn-primary" onclick="render('scenarios')">Play Again</button>`;
+            return;
+          }
+          const item = SCENARIOS[idx];
+          container.innerHTML = `
+            <h3>Daily Situations (${idx + 1}/${SCENARIOS.length})</h3>
+            <p>${item.q}</p>
+            <div class="choices">
+              ${item.options.map((o, i) => `<button class="btn-soft" data-opt="${i}">${o.text}</button>`).join("")}
+            </div>
+            <div class="feedback" id="fb"></div>
+          `;
+          container.querySelectorAll("[data-opt]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const opt = item.options[Number(btn.dataset.opt)];
+              const fb = document.getElementById("fb");
+              fb.className = "feedback " + (opt.ok ? "ok" : "try");
+              fb.textContent = opt.why;
+              if (opt.ok) {
+                roundStars += 5;
+                playTone(659.25, 0.14);
+                setTimeout(() => { idx++; draw(); }, 1100);
+              } else {
+                playTone(311.13, 0.16);
+              }
             });
+          });
+        };
+        draw();
+        return;
+      }
 
-            document.getElementById("btnEndHome").addEventListener("click", function () {
-                openScreen("homeScreen");
-            });
+      if (view === "sorting") {
+        let idx = 0;
+        let score = 0;
+        const draw = () => {
+          if (idx >= SORT_ITEMS.length) {
+            state.gamesCompleted.sorting += 1;
+            awardStars(8, "Sorting complete");
+            container.innerHTML = `<h3>Awesome sorting!</h3><p>Score: ${score}/${SORT_ITEMS.length} — +8 stars added!</p><button class="btn-primary" onclick="render('sorting')">Play Again</button>`;
+            return;
+          }
+          const item = SORT_ITEMS[idx];
+          container.innerHTML = `
+            <h3>Sort Behavior (${idx + 1}/${SORT_ITEMS.length})</h3>
+            <p><strong>${item.text}</strong></p>
+            <div class="choices">
+              <button class="btn-mint" id="goodBtn">Kind Habit</button>
+              <button class="btn-soft" id="badBtn">Needs Improvement</button>
+            </div>
+            <div class="feedback" id="fb"></div>
+          `;
+          const handle = (choiceGood) => {
+            const fb = document.getElementById("fb");
+            if (choiceGood === item.good) {
+              score++;
+              fb.className = "feedback ok";
+              fb.textContent = "Yes! " + item.why;
+              playTone(659.25, 0.14);
+            } else {
+              fb.className = "feedback try";
+              fb.textContent = "Not quite: " + item.why;
+              playTone(311.13, 0.16);
+            }
+            setTimeout(() => { idx++; draw(); }, 1100);
+          };
+          document.getElementById("goodBtn").onclick = () => handle(true);
+          document.getElementById("badBtn").onclick = () => handle(false);
+        };
+        draw();
+        return;
+      }
 
-            btnMusicToggle.addEventListener("click", function () {
-                musicOn = !musicOn;
-                updateMusicUI();
-            });
+      if (view === "memory") {
+        const pairs = ["🤝 Kind", "💬 Honest", "⏳ Patient", "💛 Share"];
+        const deck = [...pairs, ...pairs].sort(() => Math.random() - 0.5);
+        let opened = [];
+        let matched = 0;
 
-            document.getElementById("btnSfxToggle").addEventListener("click", function () {
-                sfxOn = !sfxOn;
-                sfxIcon.textContent = sfxOn ? "🔊" : "🔕";
-            });
+        container.innerHTML = `<h3>Memory Match</h3><p>Match all 4 pairs to earn <strong>10 stars</strong>.</p><div class="memory-grid" id="grid"></div>`;
+        const grid = document.getElementById("grid");
 
-            btnOpenPrivacy.addEventListener("click", function () {
-                privacyModal.classList.add("open");
-            });
+        deck.forEach((label, i) => {
+          const btn = document.createElement("button");
+          btn.className = "memory-card";
+          btn.textContent = "❓";
+          btn.onclick = () => {
+            if (btn.classList.contains("matched") || opened.includes(btn) || opened.length === 2) return;
+            btn.textContent = label;
+            opened.push(btn);
+            playTone(587.33, 0.09);
 
-            btnClosePrivacy.addEventListener("click", function () {
-                privacyModal.classList.remove("open");
-            });
-
-            privacyModal.addEventListener("click", function (e) {
-                if (e.target === privacyModal) {
-                    privacyModal.classList.remove("open");
+            if (opened.length === 2) {
+              const [a, b] = opened;
+              if (a.textContent === b.textContent) {
+                a.classList.add("matched");
+                b.classList.add("matched");
+                matched += 2;
+                opened = [];
+                if (matched === deck.length) {
+                  state.gamesCompleted.memory += 1;
+                  awardStars(10, "Memory cleared");
                 }
-            });
-
-            document.getElementById("btnOpenQuiz").addEventListener("click", function () {
-                startBackgroundMusic();
-                startQuiz();
-            });
-
-            document.getElementById("btnOpenSort").addEventListener("click", function () {
-                startBackgroundMusic();
-                startSort();
-            });
-
-            document.getElementById("btnOpenMemory").addEventListener("click", function () {
-                startBackgroundMusic();
-                startMemory();
-            });
-
-            btnQuizRetry.addEventListener("click", renderQuizStep);
-            btnQuizNext.addEventListener("click", nextQuizStep);
-
-            document.getElementById("btnPickGood").addEventListener("click", function () {
-                handleSortPick(true);
-            });
-            document.getElementById("btnPickBad").addEventListener("click", function () {
-                handleSortPick(false);
-            });
-            btnSortContinue.addEventListener("click", nextSortStep);
-
-            document.getElementById("btnPlayAgain").addEventListener("click", function () {
-                if (activeMode === "quiz") startQuiz();
-                else if (activeMode === "sort") startSort();
-                else if (activeMode === "memory") startMemory();
-                else openScreen("homeScreen");
-            });
-
-            // تهيئة العداد المحفوظ وبدء التطبيق على القائمة الرئيسية
-            totalStarsLabel.textContent = totalStars;
-            openScreen("homeScreen");
-            updateMusicUI();
+              } else {
+                setTimeout(() => {
+                  a.textContent = "❓";
+                  b.textContent = "❓";
+                  opened = [];
+                }, 650);
+              }
+            }
+          };
+          grid.appendChild(btn);
         });
-    </script>
+        return;
+      }
+
+      if (view === "shop") {
+        container.innerHTML = `
+          <h3>Star Shop</h3>
+          <p>Spend your stars on buddies and themes. Unlocked items stay yours forever.</p>
+          <div class="grid-3">
+            ${SHOP_ITEMS.map(item => {
+              const owned = state.ownedItems.includes(item.id);
+              const equipped = (item.type === "avatar" && state.equippedAvatar === item.value) ||
+                               (item.type === "theme" && state.theme === item.value);
+              const icon = item.type === "avatar" ? item.value : "🎨";
+              return `
+                <div class="shop-item">
+                  <div style="font-size:1.6rem">${icon} <strong>${item.label}</strong></div>
+                  <div style="color:var(--muted)">${item.desc}</div>
+                  ${
+                    equipped
+                      ? `<button class="btn-soft" disabled>Equipped</button>`
+                      : owned
+                        ? `<button class="btn-mint" onclick="equipItem('${item.id}')">Equip</button>`
+                        : `<button class="btn-primary" onclick="buyItem('${item.id}')">Buy (${item.price} ⭐)</button>`
+                  }
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+        return;
+      }
+
+      if (view === "achievements") {
+        container.innerHTML = `
+          <h3>Achievements</h3>
+          <p>Unlocked <strong>${state.unlockedBadges.length}</strong> of <strong>${ACHIEVEMENTS.length}</strong> badges.</p>
+          <div class="grid-3">
+            ${ACHIEVEMENTS.map(b => {
+              const unlocked = state.unlockedBadges.includes(b.id);
+              return `
+                <div class="badge-item ${unlocked ? "" : "locked"}">
+                  <strong>${unlocked ? "🏅" : "🔒"} ${b.title}</strong>
+                  <span>${b.desc}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+    }
+
+    window.buyItem = function(id) {
+      const item = SHOP_ITEMS.find(x => x.id === id);
+      if (!item || state.ownedItems.includes(id)) return;
+      if (state.stars < item.price) {
+        showToast("Not enough stars yet — keep playing!");
+        return;
+      }
+      state.stars -= item.price;
+      state.ownedItems.push(id);
+      equipItem(id, false);
+      checkAchievements();
+      saveState();
+      render("shop");
+    };
+
+    window.equipItem = function(id, shouldRender = true) {
+      const item = SHOP_ITEMS.find(x => x.id === id);
+      if (!item) return;
+      if (item.type === "avatar") {
+        state.equippedAvatar = item.value;
+        state.equippedTitle = item.label;
+      } else if (item.type === "theme") {
+        state.theme = item.value;
+      }
+      saveState();
+      updateHud();
+      if (shouldRender) render("shop");
+    };
+
+    document.querySelectorAll("nav [data-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+        render(btn.dataset.view);
+      });
+    });
+
+    document.getElementById("soundToggle").addEventListener("click", () => {
+      state.musicOn = !state.musicOn;
+      saveState();
+      updateHud();
+      startGentleMusic();
+    });
+
+    document.getElementById("privacyBtn").addEventListener("click", () => {
+      document.getElementById("privacyDialog").showModal();
+    });
+
+    checkAchievements();
+    updateHud();
+    startGentleMusic();
+    render("home");
+  </script>
 </body>
 </html>
